@@ -1,5 +1,5 @@
 {
-  "name": "imessage-mcp",
+  "name": "lane-mac-mcp",
   "version": "0.1.0",
   "description": "Read-only iMessage MCP server + CLI for macOS. Single-file, auditable, no send capability.",
   "type": "module",

@@ -214,7 +214,7 @@ test("mcp: initialize, tools/list, tools/call over stdio", async () => {
       capabilities: {},
       clientInfo: { name: "test-harness", version: "0.0.0" },
     });
-    assert.equal(init.result.serverInfo.name, "imessage-mcp");
+    assert.equal(init.result.serverInfo.name, "lane-mac-mcp");
     child.stdin!.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) + "\n");
 
     const list = await request(2, "tools/list", {});

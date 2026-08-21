@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * imessage-mcp — read-only iMessage MCP server + CLI for macOS.
+ * lane-mac-mcp — read-only iMessage MCP server + CLI for macOS.
  *
  * Everything lives in this single file so it can be audited end-to-end.
  * READ-ONLY BY CONSTRUCTION: v1 contains no send code at all.
@@ -480,7 +480,7 @@ const wrap = (fn: (a: any) => Promise<unknown>) => async (args: any) => {
 };
 
 async function runMcp() {
-  const server = new McpServer({ name: "imessage-mcp", version: VERSION });
+  const server = new McpServer({ name: "lane-mac-mcp", version: VERSION });
   server.registerTool(
     "list_chats",
     {
@@ -537,7 +537,7 @@ async function runMcp() {
 }
 
 // ---------------- CLI ----------------
-const USAGE = `imessage-mcp v${VERSION} — read-only iMessage access (MCP server + CLI)
+const USAGE = `lane-mac-mcp v${VERSION} — read-only iMessage access (MCP server + CLI)
 
 Usage:
   node server.ts                     start the MCP server on stdio (Claude Desktop does this)

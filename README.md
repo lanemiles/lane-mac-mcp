@@ -1,4 +1,4 @@
-# imessage-mcp
+# lane-mac-mcp
 
 A read-only iMessage MCP server + CLI for macOS. One auditable file, no send capability.
 
@@ -25,7 +25,7 @@ Then add the server to Claude Desktop's `claude_desktop_config.json` (Settings â
 ```json
 {
   "mcpServers": {
-    "imessage": {
+    "lane-mac": {
       "command": "node",
       "args": ["/Users/you/Desktop/MacMCPServer/server.ts"]
     }

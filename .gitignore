@@ -1,4 +1,5 @@
 node_modules/
+_to_delete/
 .tmp/
 test/.fixtures/
 *.log
