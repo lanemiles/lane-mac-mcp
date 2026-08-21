@@ -1,0 +1,18 @@
+{
+  "name": "imessage-mcp",
+  "version": "0.1.0",
+  "description": "Read-only iMessage MCP server + CLI for macOS. Single-file, auditable, no send capability.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "test": "node --test test/server.test.ts",
+    "doctor": "node server.ts doctor"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.17.4",
+    "zod": "3.25.76"
+  }
+}
