@@ -109,6 +109,7 @@ export function buildFixtures(dir: string): FixtureEnv {
   msg(7, 2, { text: "Who's in for the ski trip?", handle: 2, date: nsAt(now - 3 * 86400_000) });
   msg(8, 2, { text: "Count me in", fromMe: true, date: nsAt(now - 3 * 86400_000 + 600_000) });
   msg(9, 2, { text: "🎿", handle: 3, date: nsAt(now - 3 * 86400_000 + 1200_000) });
+  msg(13, 2, { text: "￼", handle: 3, date: nsAt(now - 3 * 86400_000 + 1500_000) }); // attachment-only (U+FFFC)
   msg(10, 2, { text: "Booked the cabin", fromMe: true, date: nsAt(now - 3 * 86400_000 + 1800_000) });
 
   // chat 3 — Alex (email contact), unreplied incoming thread

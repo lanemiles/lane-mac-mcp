@@ -97,7 +97,14 @@ test("read: --include-reactions includes the tapback with a label", async () => 
 test("read: fuzzy name works when unique", async () => {
   const unique = await cli("read", "ski");
   assert.equal(unique.chat.name, "Ski Trip");
-  assert.equal(unique.messages.length, 4);
+  assert.equal(unique.messages.length, 5);
+});
+
+test("read: attachment-only message (U+FFFC text) shows placeholder, not ￼", async () => {
+  const out = await cli("read", "ski");
+  const placeholders = out.messages.filter((m: any) => m.text === "[attachment or unsupported content]");
+  assert.equal(placeholders.length, 1);
+  assert.ok(!out.messages.some((m: any) => m.text.includes("￼")));
 });
 
 test("read: ambiguous name returns candidates", async () => {
@@ -179,7 +186,7 @@ test("doctor: passes against the fixture environment", async () => {
   const { stdout } = await execFileP("node", [SERVER, "doctor"], { env });
   assert.match(stdout, /PASS\s+node/);
   assert.match(stdout, /PASS\s+sqlite3/);
-  assert.match(stdout, /PASS\s+chat\.db readable — 12 messages across 3 chats/);
+  assert.match(stdout, /PASS\s+chat\.db readable — 13 messages across 3 chats/);
   assert.match(stdout, /PASS\s+contacts: 2\/2/);
 });
 

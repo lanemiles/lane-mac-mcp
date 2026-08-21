@@ -104,10 +104,21 @@ function decodeAttributedBody(hexStr: string | null | undefined): string | null 
   }
 }
 
+/** Strip attachment placeholders (U+FFFC object replacement chars) and trim. */
+const stripAttachmentChars = (s: string) => s.replace(/￼/g, "").trim();
+
 /** Best-effort text of a message row (expects `text` and hex `ab` fields). */
 function msgText(r: { text?: string | null; ab?: string | null }): string {
-  if (typeof r.text === "string" && r.text.trim().length) return r.text;
-  return decodeAttributedBody(r.ab) ?? "[attachment or unsupported content]";
+  if (typeof r.text === "string") {
+    const t = stripAttachmentChars(r.text);
+    if (t.length) return t; // keeps the caption when a message is attachment + caption
+  }
+  const decoded = decodeAttributedBody(r.ab);
+  if (decoded) {
+    const t = stripAttachmentChars(decoded);
+    if (t.length) return t;
+  }
+  return "[attachment or unsupported content]";
 }
 
 // ---------------- contacts (AddressBook, read-only, degrade gracefully) ----------------
